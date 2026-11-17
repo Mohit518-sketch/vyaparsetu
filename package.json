@@ -1,0 +1,18 @@
+{
+  "name": "vyaparsetu",
+  "version": "2.0.0",
+  "private": true,
+  "description": "VyaparSetu: MERN + GIS platform that connects neighbourhood shops with nearby customers",
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix client install && python -m pip install -r omr/requirements.txt",
+    "dev": "concurrently -n api,web,omr -c blue,green,yellow \"npm --prefix server run dev\" \"npm --prefix client run dev\" \"python omr/app.py\"",
+    "dev:no-omr": "concurrently -n api,web -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "seed": "npm --prefix server run seed",
+    "test": "npm --prefix server test && python -m unittest discover -s omr -p \"test_*.py\" -v"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

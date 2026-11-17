@@ -1,0 +1,29 @@
+# One command to run everything:   docker compose up --build
+# Put JWT_SECRET (and optionally ADMIN_EMAIL / ADMIN_PASSWORD, RAZORPAY_*) in a .env file next to this file.
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongo-data:/data/db]
+
+  omr:
+    build: ./omr
+    restart: unless-stopped
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on: [mongo, omr]
+    ports: ["5000:5000"]
+    environment:
+      MONGO_URI: mongodb://mongo:27017/vyaparsetu
+      OMR_URL: http://omr:8001
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in a .env file (any long random string)}
+      DATA_KEY: ${DATA_KEY:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+
+volumes:
+  mongo-data:
