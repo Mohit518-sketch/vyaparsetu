@@ -36,7 +36,7 @@ export function FitTo({ points }) {
 export function PinPicker({ pos, onPick, className = 'map', icon = homeIcon, zoom = 15 }) {
   return (
     <MapContainer center={pos} zoom={zoom} className={className}>
-      <TileLayer url={TILES} attribution={ATTR} />
+      <TileLayer url={TILES} attribution={ATTR} subdomains={abcd} />
       <Fix /><Clicks onPick={onPick} /><Recenter pos={pos} />
       <Marker position={pos} icon={icon} />
     </MapContainer>
