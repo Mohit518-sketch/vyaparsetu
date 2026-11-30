@@ -14,7 +14,7 @@ function dayKeys(days) {
   const f = new Intl.DateTimeFormat('en-CA', { timeZone: config.timezone, year: 'numeric', month: '2-digit', day: '2-digit' });
   return Array.from({ length: days }, (_, i) => f.format(new Date(Date.now() - (days - 1 - i) * DAY)));
 }
-const dayExpr = field => ({ $dateToString: { format: '%Y-%m-%d', date: field, timezone: config.timezone } });
+const dayExpr = field => ({ $dateToString: { format: '%Y-%m-%d', date: field, timezone: '+05:30' } });
 
 // Counted as a sale: not cancelled, and either completed or paid.
 const SOLD = { status: { $ne: 'cancelled' }, $or: [{ status: 'completed' }, { 'payment.status': 'paid' }] };
