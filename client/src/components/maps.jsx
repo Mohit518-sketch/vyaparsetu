@@ -3,7 +3,7 @@ import { MapContainer, TileLayer, Marker, Circle, Polyline, useMap, useMapEvents
 import L from 'leaflet';
 
 export const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-export const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors </a>';
+export const ATTR = '© OpenStreetMap contributors';
 
 const letter = s => (String(s || '?').match(/[A-Za-z0-9]/) || ['?'])[0].toUpperCase();
 export const shopIcon = (name, { gold, dim, sel } = {}) => L.divIcon({
@@ -36,7 +36,7 @@ export function FitTo({ points }) {
 export function PinPicker({ pos, onPick, className = 'map', icon = homeIcon, zoom = 15 }) {
   return (
     <MapContainer center={pos} zoom={zoom} className={className}>
-      <TileLayer url={TILES} attribution={ATTR}  />
+      <TileLayer url={TILES} attribution={ATTR} />
       <Fix /><Clicks onPick={onPick} /><Recenter pos={pos} />
       <Marker position={pos} icon={icon} />
     </MapContainer>

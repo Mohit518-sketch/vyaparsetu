@@ -42,6 +42,7 @@ export function createApp() {
       },
     } : false,
     crossOriginEmbedderPolicy: false,
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
   }));
   app.use(cors({ origin: config.clientOrigins.length ? config.clientOrigins : true }));
 
