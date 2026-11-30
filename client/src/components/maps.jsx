@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Circle, Polyline, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 
-export const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-export const ATTR = '© OpenStreetMap contributors';
+export const TILES = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+export const ATTR = '&copy; OpenStreetMap contributors &copy;CARTO';
 
 const letter = s => (String(s || '?').match(/[A-Za-z0-9]/) || ['?'])[0].toUpperCase();
 export const shopIcon = (name, { gold, dim, sel } = {}) => L.divIcon({
